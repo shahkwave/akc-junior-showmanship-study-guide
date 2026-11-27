@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AKC Junior Showmanship Study Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a single column study desk. Tab bar on top, ribbon-rose accent taken from the 1st-place ribbon color. */
+:root{
+  --bg:#f3f5f8; --surface:#ffffff; --ink:#1a2433; --muted:#5a6678; --line:#d9dfe8;
+  --accent:#a8274f; --accent-ink:#ffffff; --accent-soft:#f8e3ea;
+  --good:#1f7a4d; --good-soft:#dff2e8; --bad:#b3261e; --bad-soft:#fbe4e2; --warn-soft:#fff1cf; --warn:#7a5600;
+  --display:"Bricolage Grotesque",system-ui,sans-serif; --body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1520; --surface:#18212f; --ink:#e8edf5; --muted:#9aa7bb; --line:#2c3a50;
+    --accent:#e0698d; --accent-ink:#1a0a10; --accent-soft:#3a1c28;
+    --good:#58c58f; --good-soft:#153324; --bad:#f08a82; --bad-soft:#3b1b19; --warn-soft:#3a2f10; --warn:#f0c866;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1520; --surface:#18212f; --ink:#e8edf5; --muted:#9aa7bb; --line:#2c3a50;
+  --accent:#e0698d; --accent-ink:#1a0a10; --accent-soft:#3a1c28;
+  --good:#58c58f; --good-soft:#153324; --bad:#f08a82; --bad-soft:#3b1b19; --warn-soft:#3a2f10; --warn:#f0c866;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body)}
+h1,h2,h3{font-family:var(--display);line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:clamp(1.7rem,4.5vw,2.4rem)}
+h2{font-size:1.4rem}
+h3{font-size:1.1rem}
+p{margin:.5rem 0}
+a{color:var(--accent)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+header.top{padding:28px 0 8px}
+.eyebrow{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
+.sub{color:var(--muted);max-width:62ch}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:18px 0 6px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.stat b{display:block;font:700 1.5rem var(--display);font-variant-numeric:tabular-nums}
+.stat span{font-size:.85rem;color:var(--muted)}
+.bar{height:6px;background:var(--line);border-radius:3px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 0}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto}
+.tab{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 16px;font-weight:600;white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+main{padding:20px 0 60px}
+section.panel{display:none}
+section.panel.on{display:block}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:12px 0}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:9px 16px;font-weight:600}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.good{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.btn.bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row.between{justify-content:space-between}
+select,input[type=search]{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;max-width:100%}
+label.lbl{font-size:.85rem;color:var(--muted);font-weight:600;display:flex;flex-direction:column;gap:3px}
+/* study */
+details.topic{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin:10px 0}
+details.topic>summary{cursor:pointer;padding:14px 18px;font:600 1.1rem var(--display);list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center}
+details.topic>summary::-webkit-details-marker{display:none}
+details.topic>summary::after{content:"+";font-size:1.4rem;color:var(--accent)}
+details.topic[open]>summary::after{content:"\2212"}
+details.topic .body{padding:0 18px 16px}
+.body ul{margin:.4rem 0;padding-left:1.2rem}
+.body li{margin:.35rem 0}
+.callout{background:var(--warn-soft);color:var(--ink);border-left:4px solid var(--warn);padding:10px 14px;border-radius:6px;margin:12px 0}
+.tip{background:var(--accent-soft);border-left:4px solid var(--accent);padding:10px 14px;border-radius:6px;margin:12px 0}
+.tablewrap{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.chip{display:inline-block;border-radius:999px;padding:1px 10px;font-size:.82rem;font-weight:600;border:1px solid var(--line);background:var(--bg)}
+.chip.ramp{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.swatch{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.25)}
+/* flashcards */
+.flash{perspective:1000px;margin:14px 0}
+.flip{position:relative;min-height:240px;cursor:pointer;transform-style:preserve-3d;transition:transform .4s;width:100%;border:0;background:none;padding:0;text-align:left}
+.flip.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:22px 24px;display:flex;flex-direction:column;justify-content:center;overflow:auto}
+.face.back{transform:rotateY(180deg);background:var(--accent-soft);border-color:var(--accent)}
+.face small{color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:.75rem;margin-bottom:8px}
+.face .big{font:600 1.25rem/1.4 var(--display)}
+.face .ans{font-weight:600;font-size:1.1rem}
+@media (prefers-reduced-motion:reduce){.flip{transition:none}.bar i{transition:none}}
+/* quiz */
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:11px 14px;margin:8px 0}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.correct{background:var(--good-soft);border-color:var(--good)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.explain{border-left:4px solid var(--accent);padding:8px 14px;background:var(--accent-soft);border-radius:6px;margin-top:10px}
+.score{font:700 3rem var(--display);font-variant-numeric:tabular-nums}
+.meter{display:flex;align-items:center;gap:10px;margin:6px 0}
+.meter .bar{flex:1;margin:0;height:10px}
+.meter .bar i.g{background:var(--good)}
+.meter span{min-width:7.5em;font-size:.9rem}
+.meter em{font-style:normal;font-variant-numeric:tabular-nums;min-width:4.5em;text-align:right;font-size:.9rem;color:var(--muted)}
+.pill{font-size:.8rem;font-weight:600;color:var(--muted)}
+footer{color:var(--muted);font-size:.85rem;padding:20px 0 40px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="eyebrow">AKC Conformation Junior Showmanship</div>
+    <h1>Junior Showmanship study guide</h1>
+    <p class="sub">Built from the AKC Junior Showmanship Regulations (amended to Oct. 1, 2025, with the Sept. 17, 2026 yellow insert) and the Junior Showmanship Judging Guide (revised fall 2026). Read a topic, drill the flashcards, then take the quiz.</p>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Study modes"><div class="wrap" role="tablist">
+  <button class="tab" role="tab" id="t-study" aria-selected="true" data-p="study">Study</button>
+  <button class="tab" role="tab" id="t-cards" aria-selected="false" data-p="cards">Flashcards</button>
+  <button class="tab" role="tab" id="t-quiz" aria-selected="false" data-p="quiz">Quiz</button>
+  <button class="tab" role="tab" id="t-breeds" aria-selected="false" data-p="breeds">Breed drill</button>
+</div></nav>
+
+<main><div class="wrap">
+
+<!-- STUDY -->
+<section class="panel on" id="p-study" aria-labelledby="t-study">
+  <div class="callout"><b>Newest change.</b> The Sept. 17, 2026 insert rewrote Novice (Section 5A): a Novice first place <i>without</i> competition that leads to a Best Junior <i>or Reserve Best Junior</i> award <i>with</i> competition counts as one win toward Open. Flashcards and quiz cover it.</div>
+  <div class="row between" style="margin-top:14px"><h2>Topics</h2><div class="row"><button class="btn" id="openAll">Expand all</button><button class="btn" id="closeAll">Collapse all</button></div></div>
+
+  <details class="topic" open><summary>1. Who can compete: age and amateur status</summary><div class="body">
+    <ul>
+      <li><b>Age:</b> at least <b>9</b> and under <b>18</b> on the day of the show.</li>
+      <li><b>Amateur status:</b> not eligible if listed as an <b>agent</b>, if you distribute <b>rate cards</b> or advertise handling dogs for pay, or if you <b>accept payment</b> for handling dogs.</li>
+      <li>Apprenticing with or assisting professional handlers is part of the educational process. Juniors may show their <b>employers' dogs</b> and keep amateur status.</li>
+      <li>You need a <b>Junior Handler number</b> (AKC Juniors: (919) 233-9767, juniors@akc.org). Entry forms show your name, address, AKC number, class, and <b>date of birth</b>.</li>
+    </ul>
+  </div></details>
+
+  <details class="topic"><summary>2. Classes and divisions</summary><div class="body">
+    <div class="tablewrap"><table>
+      <tr><th>Class</th><th>Who</th></tr>
+      <tr><td><b>Novice</b></td><td>Age 9 to under 18, and at entry close have <b>not won 3 first places with competition</b> in Novice.</td></tr>
+      <tr><td><b>Open</b></td><td>Won 3 Novice firsts with competition. A Novice win that leads to a <b>Best Junior with competition</b> counts as <b>one</b> win toward Open.</td></tr>
+      <tr><td><b>Master</b></td><td>Won <b>10 Best Junior</b> wins with competition. Must enter Master (and change the entry the day of the show if entries have closed). Calendar follows the AKC National Championship eligibility dates; after that period everyone returns to Open.</td></tr>
+    </table></div>
+    <ul>
+      <li>If you win a <b>third Novice class with competition</b> after entries close, you <b>must transfer</b> to Open by notifying the <b>Superintendent or Show Secretary before the class is judged</b>.</li>
+      <li>Novice and Open may be split by age: <b>Junior</b> 9 to under 12, <b>Intermediate</b> 12 to under 15, <b>Senior</b> 15 to under 18. The split must be in the premium list.</li>
+      <li>Entries <b>close at the same time</b> as the show's entries. No change or cancellation unless written notice reaches the Superintendent/Show Secretary before closing, except corrections (age division, Master to Open, Open to Novice when a win is disallowed or miscounted) made before the class is judged.</li>
+    </ul>
+    <div class="tip"><b>Memory hook:</b> 3 Novice wins moves you to Open. 10 Best Junior wins moves you to Master. Ages 9 / 12 / 15 / 18 mark the divisions.</div>
+  </div></details>
+
+  <details class="topic"><summary>3. Best Junior and Reserve Best Junior</summary><div class="body">
+    <ul>
+      <li>A club offering Junior Showmanship <b>must offer Best Junior Handler</b>.</li>
+      <li>The <b>first-place</b> Junior from each regular class, if <b>undefeated</b> in any other Junior class that day, competes for Best Junior.</li>
+      <li><b>Reserve Best Junior:</b> an <b>all-breed club must offer it</b>; a group or specialty club may. After Best Junior is awarded, the <b>second-place Junior from the class that Best Junior came from</b> returns for Reserve.</li>
+      <li>If one judge judged all classes, individual exams are not needed in Best Junior. If classes were <b>divided among judges</b>, Best Junior is judged as a <b>new, separate class</b>.</li>
+      <li>Best Junior mixes <b>Novice, Open, and Master</b> competitors of different ages and experience, and the judge should keep that in mind when choosing patterns.</li>
+    </ul>
+  </div></details>
+
+  <details class="topic"><summary>4. The dog: eligibility and substitution</summary><div class="body">
+    <ul>
+      <li>An <b>AKC-recognized breed</b> (or FSS breed) with an <b>AKC number</b>, at least <b>6 months old</b> on the day of the event. Breed-standard disqualifications do not matter.</li>
+      <li>Registration can be <b>PAL, Full, or Limited</b>. <b>Spayed and neutered</b> dogs are eligible. Foreign dogs from an AKC-accepted registry may enter on their foreign number.</li>
+      <li><b>Bitches in season are NOT eligible.</b></li>
+      <li><b>Specialty show:</b> only the specialty breed. <b>All-breed:</b> any eligible breed. Group clubs may have their own option.</li>
+      <li><b>Substitution:</b> limited to <b>one per show</b>, with an official AKC entry form, the substitute's AKC number, made with the Superintendent/Show Secretary <b>before the class is judged</b>. It may cost an extra entry fee.</li>
+      <li>If a dog's owner is a judge, the dog can be entered in <b>Junior Showmanship only</b> when that judge is judging other classes.</li>
+      <li>Juniors are not required to exchange dogs.</li>
+    </ul>
+  </div></details>
+
+  <details class="topic"><summary>5. What judges evaluate</summary><div class="body">
+    <ul>
+      <li>Judged <b>solely on the Junior's ability and skill</b> handling as in the breed ring. <b>Dog quality is not considered</b>, including faults and disqualifications.</li>
+      <li><b>Four areas:</b> (1) proper breed presentation, (2) skill in the individual dog's presentation, (3) knowledge of ring procedure, (4) appearance and conduct.</li>
+      <li><b>Economy of motion</b> is the general rule. Exaggerated motions or gestures are faulted. A good handler barely draws attention. Judges look for a <b>"hand for dogs"</b>: neither over- nor under-handling, quiet and efficient.</li>
+      <li><b>Seven questions about the dog:</b> responsive and teaming up? Posed or interested at all times? Under control? Moved correctly? Main faults minimized? Both relaxed? Presented with an apparent minimum of effort?</li>
+      <li><b>Grooming and dress:</b> judged on <b>effort</b>, not quality. A judge may <b>not disqualify or excuse</b> any Junior for how a dog is groomed or trimmed. Excessive in-ring grooming to get attention is faulted.</li>
+      <li><b>Conduct:</b> prepared, confident, businesslike, attentive, courteous. Crowding or disturbing other dogs is faulted. Impatience or <b>heavy-handedness is penalized</b>. Rewarding unsportsmanlike conduct compromises the premise of Juniors.</li>
+      <li><b>Bait:</b> use or lack of it is neither penalized nor rewarded. Overuse may be considered. Lack of needed equipment in extreme conditions may be considered too.</li>
+      <li>Juniors should concentrate on the <b>dog, not the judge</b>, but stay aware of the ring.</li>
+    </ul>
+  </div></details>
+
+  <details class="topic"><summary>6. Ring procedure and safety</summary><div class="body">
+    <ul>
+      <li>Only <b>gaiting patterns and procedures used in regular classes</b> are allowed. Judges should be consistent: same patterns, same requests, about the same time per Junior. They may revise patterns for final decisions.</li>
+      <li>Judges urge each Junior to present <b>individually</b>, on the ground or table, and ask to see the <b>bite</b> (discretion with younger Juniors). The exam can be <b>cursory</b>.</li>
+      <li>Judges should <b>limit conversation</b> to what is necessary. <b>Questions must never be used to test a Junior's knowledge.</b> After judging they should give positive comments and constructive criticism, and may invite the Junior to return with the dog to review.</li>
+      <li><b>Safety:</b> arrange classes by <b>gaiting speed or size</b>, keep space between dogs, discourage moving <b>two dogs side by side</b>, admit only as many Juniors as can be safely examined, and <b>divide the class</b> whenever safety calls for it.</li>
+      <li><b>Excuse</b> any dog that is out of control, lame, or a bitch in season. Dogs showing <b>menacing or threatening behavior</b> are excused <b>immediately</b>. A judge must also excuse a Junior who cannot control the dog.</li>
+      <li>A dog that <b>attacks any individual in the ring is disqualified</b> (Rules Applying to Dog Shows, Ch. 11, Sec. 8A). The judge tells the Junior the dog may not be shown again at any AKC event, completes the form, and sends the Junior to the AKC Field Representative about reinstatement.</li>
+      <li><b>Conflicts:</b> you may enter the ring until the judge has <b>examined and gaited every dog</b> in the class. If you start and then ask to leave for another ring, you are <b>permanently excused</b>.</li>
+      <li><b>Armbands</b> with your assigned catalog number must be worn in the ring.</li>
+    </ul>
+  </div></details>
+
+  <details class="topic"><summary>7. Ribbons, prizes, and records</summary><div class="body">
+    <div class="tablewrap"><table>
+      <tr><th>Award</th><th>Color</th></tr>
+      <tr><td>First</td><td><span class="swatch" style="background:#c2185b"></span>Rose</td></tr>
+      <tr><td>Second</td><td><span class="swatch" style="background:#6d4c2f"></span>Brown</td></tr>
+      <tr><td>Third</td><td><span class="swatch" style="background:#9ccc65"></span>Light green</td></tr>
+      <tr><td>Fourth</td><td><span class="swatch" style="background:#9e9e9e"></span>Gray</td></tr>
+      <tr><td>Participation (Novice, optional)</td><td><span class="swatch" style="background:#81d4fa"></span>Light blue</td></tr>
+      <tr><td>Best Junior</td><td><span class="swatch" style="background:linear-gradient(90deg,#c2185b 50%,#9ccc65 50%)"></span>Rose and green (or an unused color combination)</td></tr>
+      <tr><td>Reserve Best Junior</td><td><span class="swatch" style="background:linear-gradient(90deg,#c2185b 50%,#9e9e9e 50%)"></span>Rose and gray (or an unused color combination)</td></tr>
+    </table></div>
+    <ul>
+      <li>Ribbons are at least <b>2 inches wide</b>, about <b>8 inches long</b>, with the AKC seal, "Junior Showmanship," the club name, and the date.</li>
+      <li><b>No money prizes.</b> Gift cards or certificates not redeemable for cash, or US Savings Bonds, are allowed. Scholarships go <b>directly to the school</b>. No prize may depend on the breed handled.</li>
+      <li>The judge places <b>first through fourth</b> in the judge's book, notes absentees and excused dogs with reasons, records start and finish times, and <b>signs</b>. The judge alone is responsible for the book and its safekeeping.</li>
+      <li>AKC issues a <b>certificate</b> on your <b>third Novice win with competition</b> and your <b>tenth Best Junior win</b> with competition in the eligibility period.</li>
+      <li><b>Limited Junior Showmanship:</b> open to Juniors who qualified by wins in a period of about <b>12 months ending no more than 3 months</b> before the show. Age limits apply as of the <b>last qualifying win</b>.</li>
+    </ul>
+  </div></details>
+
+  <details class="topic"><summary>8. Who can judge Juniors</summary><div class="body">
+    <ul>
+      <li>Minimum <b>18 years old</b> plus experience in <b>at least three</b> of: having been a Junior; parent of a Junior; professional handler; taught handling classes; judged Juniors <b>3+ times</b> at AKC sanctioned matches; attended a Juniors seminar in the last <b>24 months</b> (counts as two); two ringside procedural observations with Executive Field Staff within two years.</li>
+      <li><b>Limited Status</b> judges (need at least <b>two</b> of the criteria) may judge Juniors at a <b>specialty</b> for a breed they are approved to judge, or at a <b>group show</b> if approved for all breeds in that group. Not all-breed shows.</li>
+      <li>Judges must be impartial: no bias for or against the breed, friendships, a Junior's record, or assumptions about the dog's training. They should be teachers by example, prompt, courteous, patient, and properly attired.</li>
+      <li>Time and distance rule for assignments: <b>200 miles and 30 days</b>.</li>
+      <li>A judge who is exhibiting or whose dogs are entered should skip pre-show judges' functions and the judges' luncheon.</li>
+      <li>A professional handler <b>may</b> be approved to judge Juniors.</li>
+    </ul>
+  </div></details>
+
+  <details class="topic"><summary>9. Breed presentation, table, ramp, and mouth exams</summary><div class="body">
+    <ul>
+      <li>Judges must know the proper presentation of each breed and where it is examined. Ask the Superintendent or Show Secretary for the breed list early. Examination location must be <b>consistent within the class</b>.</li>
+      <li><b>Mandatory ramp</b> breeds: Lagotto Romagnolo, Clumber Spaniel, English Springer Spaniel, Sussex Spaniel, Basset Hound, Cirneco dell'Etna, Kerry Blue Terrier, Soft Coated Wheaten Terrier, Bulldog, Chinese Shar-Pei, Chow Chow, Keeshond, Spanish Water Dog.</li>
+      <li>Ramps for other ramp-approved breeds are at the <b>judge's discretion</b>, with safety first for the Junior and dog size.</li>
+      <li><b>Table dogs:</b> never "go down" to the floor to touch a table breed. The dog must be <b>re-tabled</b> to be touched a second time. <b>Never two dogs on the table</b> at once.</li>
+      <li><b>Mouth terms:</b> <b>Bite</b> = show the front. <b>Teeth</b> = front and all side teeth. <b>Mouth</b> = front, side teeth, and open mouth.</li>
+      <li><b>Thumb exam</b> (used for some flat-faced toy breeds): the flat of the thumb is run over the front of the mouth to feel the slight undershot bite. The mouth is not pried open and the nasal passages are not blocked. The Junior demonstrates or describes the technique.</li>
+      <li><b>Never spar</b> in Junior Showmanship (terriers).</li>
+      <li>Handlers of <b>wet-mouthed</b> breeds should carry a cloth to dry the mouth.</li>
+      <li>Some breeds are free-baited and self-stacked (for example Cavalier King Charles Spaniel, Pembroke Welsh Corgi), with the parent club recommending little or no hand stacking except on the table.</li>
+    </ul>
+    <div class="callout"><b>Check the date.</b> The breed guide notes changes effective <b>1/1/2027</b>: American Water Spaniel and Welsh Springer Spaniel become mandatory ramp, Bouvier des Flandres becomes ramp optional, and Peruvian Inca Orchid moves to the Hound group. Always confirm against the current table/ramp list on the AKC website.</div>
+  </div></details>
+
+  <details class="topic"><summary>10. Performance and companion events for Juniors</summary><div class="body">
+    <ul>
+      <li>Any Junior <b>under 18</b> on the day of the event may compete. Get a <b>Junior Number before</b> the day of the event.</li>
+      <li>Enter the class the dog would normally compete in, except in <b>Retriever, Pointing Breed, and Spaniel Hunting Tests and Herding Tests</b>, where the dog may enter at a <b>lower level</b>.</li>
+      <li>Scores are linked to your number with the <b>Junior Handler Certification Form</b>. It is <b>your responsibility</b> to get it filled out and signed by the judge, field rep, or trial secretary on the day, for any qualifying score. The judge keeps one copy and mails it with the judge's book.</li>
+      <li>AKC acknowledges a title only if you were the <b>handler of record for every qualifying score</b>.</li>
+    </ul>
+  </div></details>
+
+  <details class="topic"><summary>11. Sportsmanship and conduct</summary><div class="body">
+    <ul>
+      <li>Purpose of Juniors: to <b>introduce and encourage</b> Juniors in the sport and give them <b>meaningful competition</b> to learn, practice, and improve handling skill and sportsmanship.</li>
+      <li><b>Winning is important but secondary</b> to developing sportsmanship.</li>
+      <li>Do not distract other dogs, crowd, or use toys and bait continually in ways that distract others. Use <b>firm but thoughtful hands</b>.</li>
+      <li>Gait in a <b>controlled trot</b> (or the breed-appropriate speed) without blocking the judge's view. Make the <b>dog</b> stand out as the most important part of the team.</li>
+      <li>AKC Code of Sportsmanship and Civility: the <b>welfare of the dog comes above all else</b>; accept constructive criticism; treat everyone with dignity; extend civility to <b>social media</b>; be a role model.</li>
+    </ul>
+  </div></details>
+</section>
+
+<!-- FLASHCARDS -->
+<section class="panel" id="p-cards" aria-labelledby="t-cards">
+  <div class="row between">
+    <h2>Flashcards</h2>
+    <div class="row">
+      <label class="lbl" for="cardTopic">Topic<select id="cardTopic"></select></label>
+      <label class="lbl" for="cardMode">Show<select id="cardMode"><option value="all">All cards</option><option value="review">Not yet known</option></select></label>
+    </div>
+  </div>
+  <p class="pill" id="cardCount"></p>
+  <div class="flash"><button class="flip" id="flip" aria-label="Flashcard. Press to flip." aria-live="polite">
+    <div class="face front"><small id="cardTag"></small><div class="big" id="cardQ"></div><div class="pill" style="margin-top:14px">Tap or press Space to reveal</div></div>
+    <div class="face back"><small>Answer</small><div class="ans" id="cardA"></div><div id="cardE" style="margin-top:8px"></div></div>
+  </button></div>
+  <div class="row">
+    <button class="btn" id="prevCard">Previous</button>
+    <button class="btn bad" id="reviewCard">Review again</button>
+    <button class="btn good" id="knownCard">I know this</button>
+    <button class="btn" id="nextCard">Next</button>
+    <button class="btn" id="shuffleCards">Shuffle</button>
+    <button class="btn" id="resetCards">Reset progress</button>
+  </div>
+  <p class="pill">Keys: Space or Enter flips, left and right arrows move.</p>
+</section>
+
+<!-- QUIZ -->
+<section class="panel" id="p-quiz" aria-labelledby="t-quiz">
+  <div id="quizSetup" class="card">
+    <h2>Practice quiz</h2>
+    <p class="sub">Each answer shows the explanation right away. Missed questions are tracked so you can retry only those.</p>
+    <div class="row" style="margin-top:10px">
+      <label class="lbl" for="quizTopic">Topic<select id="quizTopic"></select></label>
+      <label class="lbl" for="quizLen">Questions<select id="quizLen"><option value="10">10</option><option value="20">20</option><option value="all">All in topic</option></select></label>
+      <button class="btn primary" id="startQuiz" style="align-self:flex-end">Start quiz</button>
+      <button class="btn" id="retryMissed" style="align-self:flex-end">Retry missed questions</button>
+    </div>
+    <p class="pill" id="missedInfo"></p>
+  </div>
+  <div id="quizRun" class="card" hidden></div>
+  <div id="quizDone" class="card" hidden></div>
+</section>
+
+<!-- BREEDS -->
+<section class="panel" id="p-breeds" aria-labelledby="t-breeds">
+  <h2>Breed drill</h2>
+  <p class="sub">Selected breeds from the Judging Guide: where each is examined, how the mouth is shown, and gaiting speed. Drill first, then browse the table.</p>
+  <div class="card">
+    <div class="row">
+      <label class="lbl" for="drillType">Drill<select id="drillType">
+        <option value="ex">Where is it examined?</option>
+        <option value="gait">What gaiting speed?</option>
+        <option value="oral">How is the mouth shown?</option>
+      </select></label>
+      <label class="lbl" for="drillGroup">Group<select id="drillGroup"></select></label>
+      <button class="btn primary" id="drillNext" style="align-self:flex-end">New breed</button>
+      <span class="pill" id="drillScore" style="align-self:flex-end"></span>
+    </div>
+    <h3 id="drillQ" style="margin-top:16px"></h3>
+    <div id="drillOpts"></div>
+    <div id="drillFb"></div>
+  </div>
+
+  <div class="row between" style="margin-top:22px"><h2>Breed table</h2>
+    <div class="row">
+      <label class="lbl" for="bSearch">Search<input type="search" id="bSearch" placeholder="Breed name"></label>
+      <label class="lbl" for="bGroup">Group<select id="bGroup"></select></label>
+    </div>
+  </div>
+  <div class="tablewrap"><table id="bTable"><thead><tr><th>Breed</th><th>Group</th><th>Examine on</th><th>Oral exam</th><th>Gait</th></tr></thead><tbody></tbody></table></div>
+  <p class="pill">Not every breed is listed here. For the full, current list use the AKC Junior Showmanship Judging Guide and the table/ramp list on akc.org.</p>
+</section>
+
+</div></main>
+<footer><div class="wrap">Study aid based on the AKC documents in your project. Rules change, so confirm anything that matters at a show against the current AKC publications. Progress is saved in this browser only.</div></footer>
+
+<script>
+(function(){
+"use strict";
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const store={
+  get(k,d){try{const v=localStorage.getItem("akcjr:"+k);return v?JSON.parse(v):d;}catch(e){return d;}},
+  set(k,v){try{localStorage.setItem("akcjr:"+k,JSON.stringify(v));}catch(e){}}
+};
+
+/* ---------- data ---------- */
+const TOPICS={
+  classes:"Classes and eligibility", dogs:"The dog and entries", standard:"Judging standard",
+  ring:"Ring procedure and safety", judges:"Judges", awards:"Awards and records",
+  perf:"Performance events", sport:"Sportsmanship", breeds:"Breed presentation"
+};
+/* q: question, o: options (first is correct), t: topic, e: explanation */
+const Q=[
+ {t:"classes",q:"What age range qualifies a Junior to compete in regular Junior Showmanship classes?",o:["At least 9 and under 18 on the day of the show","At least 10 and under 18 on the day of entry","At least 9 and no older than 18 on the day of the show","At least 8 and under 16 on the day of the show"],e:"Novice, Open, and Master are all for boys and girls at least 9 and under 18 on the day of the show (Regulations, Sec. 5)."},
+ {t:"classes",q:"How many first places with competition in Novice does a Junior need before moving to Open?",o:["Three","Two","Five","Ten"],e:"Three first places with competition in Novice. A Novice win that leads to Best Junior with competition counts as one of the three."},
+ {t:"classes",q:"How many Best Junior wins with competition qualify a Junior for the Master class?",o:["Ten","Three","Five","Fifteen"],e:"Master is for Juniors with 10 Best Junior wins with competition. The Master calendar follows the AKC National Championship eligibility dates."},
+ {t:"classes",q:"A 13-year-old would be in which age division, if a club splits classes by age?",o:["Intermediate","Junior","Senior","Master"],e:"Junior is 9 to under 12, Intermediate is 12 to under 15, Senior is 15 to under 18. The division must be specified in the premium list."},
+ {t:"classes",q:"A Junior wins a third Novice class with competition at a show after entries have closed. What must the Junior do?",o:["Transfer to Open by notifying the Superintendent or Show Secretary before the class is judged","Finish in Novice and move to Open at the next show","Withdraw from the show","Do nothing, since entries are closed and the entry cannot change"],e:"The Junior is required to transfer from Novice to Open by notifying the Superintendent or Show Secretary prior to judging of the class."},
+ {t:"classes",q:"Under the Sept. 17, 2026 insert, which Novice outcome counts as one win toward moving to Open?",o:["A first in Novice without competition that leads to a Best Junior or Reserve Best Junior award with competition","Any first place in Novice, with or without competition","A fourth place in Novice with competition","A first in Novice without competition that leads to no further award"],e:"The insert adds Reserve Best Junior: a Novice first without competition leading to a Best Junior or Reserve Best Junior award with competition counts as one win."},
+ {t:"classes",q:"Which person would LOSE amateur status for Junior Showmanship?",o:["A Junior who distributes rate cards advertising dog handling for pay","A Junior who shows their employer's dog","A Junior who assists a professional handler as an apprentice","A Junior who handles a friend's dog at a match"],e:"Agents, anyone who distributes rate cards or advertises handling for pay, and anyone who accepts payment for handling are ineligible. Handling an employer's dog or apprenticing is allowed."},
+ {t:"classes",q:"When must a Junior's entry for regular Junior Showmanship classes close?",o:["At the same time entries close for the show","One week before the show","The day before the show","Before the judging program is printed"],e:"Section 10: entries for regular Junior Showmanship classes close at the same time entries close for the show."},
+ {t:"dogs",q:"What is the minimum age of a dog entered in a regular Junior Showmanship class at an all-breed show?",o:["6 months on the day of the event","12 months on the day of the event","4 months on the day of the event","9 months on the day of the event"],e:"The dog must be an AKC-recognized (or FSS) breed with an AKC number and at least 6 months old on the day of the event."},
+ {t:"dogs",q:"Which dog is NOT eligible?",o:["A bitch in season","A spayed bitch","A neutered male","A dog with a breed standard disqualification"],e:"Bitches in season are not eligible. Spayed and neutered dogs are eligible, and breed-standard disqualifications do not matter in Juniors."},
+ {t:"dogs",q:"How many dog substitutions may a Junior make at one dog show?",o:["One","Two","Three","None"],e:"A Junior is limited to one substitution per show, with an official AKC entry form, made before the class is judged."},
+ {t:"dogs",q:"By when must a substitution be made with the Superintendent or Show Secretary?",o:["Before the judging of the class at the show","Before entries close","Before the judging program is published","By the end of the show"],e:"All substitutions must be made prior to the judging of the class at the show, and the Junior must have the substitute's AKC number."},
+ {t:"dogs",q:"At a breed specialty show, which dogs may be entered in Junior Showmanship?",o:["Only the breed for the specialty","Any AKC recognized breed","Any breed in the same group","Any breed except Miscellaneous"],e:"At specialty shows only the breed for the specialty is eligible. All-breed shows allow any eligible breed."},
+ {t:"dogs",q:"Which registration types may compete in Junior Showmanship?",o:["PAL, Full, or Limited registration","Full registration only","Full or Limited, but not PAL","Registered and unregistered dogs"],e:"Dogs may be PAL, Full, or Limited registered, and spayed and neutered dogs are eligible."},
+ {t:"dogs",q:"Which item is NOT required on the Junior Showmanship entry form?",o:["The dog's breeder","The Junior's date of birth","The Junior's AKC number","The class the Junior is entering"],e:"Section 9 requires the Junior's name and address, AKC number, class, and date of birth. Breeder information appears in the catalog, not as an entry-form requirement."},
+ {t:"standard",q:"What is Junior Showmanship judged on?",o:["Only the ability and skill of the Junior in handling the dog as in the breed ring","The Junior's skill and the quality of the dog equally","The dog's conformation to its breed standard","The Junior's knowledge of the breed standard"],e:"Section 3: judged solely on the ability and skill of the Juniors in handling their dogs as in the breed ring. Show qualities of the dog are not considered."},
+ {t:"standard",q:"What is the general rule for evaluating a handler's capabilities?",o:["Economy of motion","Speed of gaiting","Elaborate stacking","Constant eye contact with the judge"],e:"Judging Guidelines Sec. 8: exaggerated motions and gestures are faulted. A capable handler should barely be noticed."},
+ {t:"standard",q:"Which is NOT one of the four basic areas a judge evaluates?",o:["Quality of the dog's conformation","Proper breed presentation","Knowledge of ring procedures","Appearance and conduct"],e:"The four areas are breed presentation, skill in the individual dog's presentation, knowledge of ring procedures, and appearance and conduct."},
+ {t:"standard",q:"A judge notices a Junior's dog is groomed poorly but an effort was clearly made. What should the judge do?",o:["Not penalize it, since effort is what is evaluated and no Junior may be excused for grooming","Penalize the Junior one placement","Excuse the dog from the ring","Require the Junior to re-groom before gaiting"],e:"Judges evaluate that an effort was made, not the quality. They may not disqualify or excuse any Junior for how a dog is groomed or trimmed."},
+ {t:"standard",q:"How should a judge treat a Junior's use of bait?",o:["Neither reward nor penalize it, though overuse may be considered","Penalize any use of bait","Reward Juniors who use bait skillfully","Require all Juniors to use bait"],e:"The use or lack of bait should not be penalized or awarded, but overuse may be considered."},
+ {t:"standard",q:"Which handler behavior should be penalized?",o:["Impatience or heavy-handedness with the dog","Quietly using firm hands","Using a loose lead on a breed shown that way","Smoothly gaiting a dog at a collected trot"],e:"Juniors who show impatience or heavy-handedness with their dogs should be penalized. Firm but thoughtful hands are expected."},
+ {t:"standard",q:"What does the term 'hand for dogs' describe?",o:["A handler who neither over- nor under-handles and presents the dog quietly and efficiently","A handler who uses many hand signals","A handler who stacks fastest","A handler with a champion dog"],e:"Judges look for Juniors with a hand for dogs: quiet, efficient presentation, keeping attention without dramatic or unnatural movements."},
+ {t:"ring",q:"Is a judge allowed to question Juniors to test their knowledge during judging?",o:["No. Under no circumstances","Yes, about the breed standard","Yes, but only Novice Juniors","Yes, if the class is small"],e:"Judges should limit conversation to what is necessary. Under no circumstances should questions be used to test a Junior's knowledge."},
+ {t:"ring",q:"A Junior asks for comments after judging. What does the Judging Guidelines suggest?",o:["Ask them to return with the dog, time permitting, and review the presentation","Refuse comments to stay impartial","Give comments in the ring during the class","Send them to the Show Secretary"],e:"Judges should be prepared to answer questions after judging with positive comments and constructive criticism, and may invite the Junior back with the dog."},
+ {t:"ring",q:"What happens if a Junior starts competing and then asks to leave to show in another ring?",o:["The Junior is permanently excused and may not return","The Junior may return when finished","The Junior may return only for Best Junior","The class is paused until the Junior returns"],e:"A Junior may enter until the judge has examined and gaited every dog. Once they begin and ask to be excused, they are permanently excused."},
+ {t:"ring",q:"Up to what point may a Junior with a ring conflict enter the Junior Showmanship ring?",o:["Until the judge has examined and gaited every dog in the class","Until the first Junior is gaited","Until the class is called","Until the judge asks for the individual gait"],e:"The judge may allow a Junior to enter the ring up until every dog in the class has been examined and gaited."},
+ {t:"ring",q:"How should a judge arrange a large class for safety?",o:["By gaiting speed or size of dog, with adequate space between Juniors","Alphabetically by breed","By armband number","By the Junior's age"],e:"Judges should arrange or rearrange competitors in order of gaiting speed or size to avoid crowding and tell Juniors to leave adequate space."},
+ {t:"ring",q:"Which gaiting pattern is discouraged for safety?",o:["Moving two dogs side by side","Moving the whole class around the ring","Individual down-and-back","A triangle"],e:"Moving two dogs together side by side is discouraged, as is any pattern that places a dog close to other dogs when lead control is at a minimum."},
+ {t:"ring",q:"A dog in the ring shows menacing or threatening behavior but has not bitten anyone. What does the judge do?",o:["Excuse it immediately","Give a warning and continue","Move it to the end of the line","Wait until the class ends"],e:"Any dog showing signs of menacing or threatening behavior should be excused immediately."},
+ {t:"ring",q:"A dog attacks an individual in the ring. What is the result?",o:["The dog is disqualified, and the judge informs the Junior it may not be exhibited again at any AKC event and completes the form","The dog is excused for the day only","The Junior is permanently suspended","The class is cancelled"],e:"Disqualification under Chapter 11, Section 8A. The Junior is advised to speak with the AKC Field Representative about the reinstatement policy."},
+ {t:"ring",q:"Which of these must a judge excuse from the ring?",o:["A dog that is out of control, lame, or a bitch in season","A dog with a trimming error","A dog with a breed disqualification","A dog of a breed the judge is unfamiliar with"],e:"Judges must not hesitate to excuse any dog that is out of control, lame, or a bitch in season. Grooming or breed-standard DQs are not reasons."},
+ {t:"ring",q:"If the same judge judged every Junior Showmanship class, what is needed in Best Junior?",o:["Individual examination is not necessary","Every dog must be examined again","A new written test","The class is judged by a different judge"],e:"The judge only needs to do enough procedurally to ascertain who should be Best Junior. If classes were divided among judges, Best Junior is a new, separate class."},
+ {t:"awards",q:"What color is the first-place ribbon in Junior Showmanship classes?",o:["Rose","Blue","Brown","Light green"],e:"First rose, second brown, third light green, fourth gray."},
+ {t:"awards",q:"Which pairing is correct?",o:["Third: light green","Second: gray","Fourth: brown","First: light blue"],e:"Third is light green. Second is brown, fourth is gray, first is rose, and light blue is the optional Novice participation ribbon."},
+ {t:"awards",q:"What are the standard colors for Best Junior?",o:["Rose and green (or an unused color combination)","Purple and gold","Rose and gray","Blue and white"],e:"Best Junior is rose and green. Reserve Best Junior is rose and gray. Either may be any unassigned color combination not used at that event."},
+ {t:"awards",q:"Which prize is allowed in Junior Showmanship?",o:["A gift card not redeemable for cash","A $50 cash prize","A prize conditional on the breed handled","A savings account deposit paid to the Junior's parents"],e:"No money prizes. Gift cards or certificates non-redeemable for cash, or US Savings Bonds, may be offered. No prize may depend on breed. Scholarships go directly to the school."},
+ {t:"awards",q:"Which club must offer Reserve Best Junior Handler?",o:["An all-breed club offering Junior Showmanship","Any club offering a prize","Only group clubs","Only specialty clubs"],e:"An all-breed club must offer Reserve Best Junior. Group and specialty clubs have the option."},
+ {t:"awards",q:"Who competes for Reserve Best Junior Handler?",o:["The second-place Junior from the class that Best Junior came from","The Junior who finished second in Master","The Junior who lost in the final round","Any Junior chosen by the judge"],e:"After Best Junior is awarded, the second-place winner from the class that Best Junior was awarded from returns to the ring."},
+ {t:"awards",q:"Which Juniors are automatically eligible to compete for Best Junior?",o:["The first-place Junior from each regular class, if undefeated in any other Junior class at that show","Every Junior who placed first through fourth","Only Master class winners","Juniors chosen by the club"],e:"Section 5(E): the first place Junior in each regular class, if undefeated in any other Junior Showmanship class at that show."},
+ {t:"awards",q:"What does the judge sign and return after judging?",o:["The judge's book, to the Superintendent or Show Secretary","The armband list","A ribbon receipt","The premium list"],e:"The judge marks placements, notes absentees and excusals, signs the book, and returns it. The judge alone is responsible for its correctness and safekeeping."},
+ {t:"judges",q:"What is the minimum age to judge Junior Showmanship at an all-breed event?",o:["18, with experience in at least three listed areas","21, with five years of judging","16, with experience in two areas","18, with no other experience"],e:"Judges must be at least 18 and have experience in at least three of the listed criteria (having been a Junior, parent of a Junior, professional handler, taught handling classes, and so on)."},
+ {t:"judges",q:"A Limited Status Junior Showmanship judge may judge Juniors at which event?",o:["A specialty show for a breed they are approved to judge","Any all-breed show","A specialty show for any breed","Only an AKC National Championship"],e:"Limited Status judges may judge Juniors at a specialty for a breed they are approved to judge, or a group show if approved for all breeds in the group. Not all-breed shows."},
+ {t:"judges",q:"Which time and distance requirement applies to a Junior Showmanship judging assignment?",o:["200 miles and 30 days","100 miles and 60 days","150 miles and 14 days","300 miles and 7 days"],e:"No assignment should be taken that does not meet the time and distance requirements of 200 miles and 30 days."},
+ {t:"judges",q:"Which of these may a judge NOT let influence a placement?",o:["A Junior's record of competition","The Junior's handling skill","The Junior's sportsmanship","The Junior's control of the dog"],e:"Impartiality means eliminating bias for or against a breed, friendships, external knowledge of a Junior's record, or assumptions about the dog's training."},
+ {t:"breeds",q:"Which breed MUST be judged on the ramp in Junior Showmanship?",o:["Kerry Blue Terrier","Beagle","Dachshund","Golden Retriever"],e:"Kerry Blue Terriers are on the mandatory ramp list, along with Lagotto, Clumber, English Springer, Sussex, Basset, Cirneco, Soft Coated Wheaten, Bulldog, Shar-Pei, Chow Chow, Keeshond, and Spanish Water Dog."},
+ {t:"breeds",q:"Which of these is NOT on the mandatory ramp list?",o:["Great Dane","Basset Hound","Keeshond","Chow Chow"],e:"Great Danes are examined on the floor. Basset Hound, Keeshond, and Chow Chow are mandatory ramp breeds."},
+ {t:"breeds",q:"Judges must be consistent about where a breed is examined. How consistent?",o:["Examination location must be the same for that breed throughout the class","It may vary for each Junior","It depends on dog size","It is chosen by the Junior"],e:"Examination location for a breed must be consistent within the class."},
+ {t:"breeds",q:"A table breed's handler has taken the dog to the floor. What must happen before the judge touches the dog again?",o:["The dog must be re-tabled","The judge goes to the floor and touches it","The Junior is excused","Nothing, the dog can be touched on the floor"],e:"Never 'go down' to the floor to touch a table breed. The exhibit must be re-tabled to touch a second time."},
+ {t:"breeds",q:"May two dogs be placed on the examination table at the same time?",o:["No, never","Yes, if they are small","Yes, in Best Junior","Yes, with the judge's permission"],e:"Never place two dogs on the table simultaneously."},
+ {t:"breeds",q:"In the mouth exam terms of the Judging Guide, what does 'Teeth' mean?",o:["Show the front and all side teeth","Show the front only","Show the front, side teeth, and open mouth","Show the tongue only"],e:"Bite = front. Teeth = front and all side teeth. Mouth = front, side teeth, and open mouth."},
+ {t:"breeds",q:"In the mouth exam terms of the Judging Guide, what does 'Bite' mean?",o:["Show the front","Show the front and all side teeth","Show the front, side teeth, and open mouth","Show the dog's tongue"],e:"Bite means showing the front of the teeth."},
+ {t:"breeds",q:"How is the thumb exam done?",o:["The flat of the thumb is run over the front of the mouth to feel the slight undershot bite, without prying the mouth open or blocking the nasal passages","The mouth is pried open with the thumb","The thumb presses the nose to check the bite","The judge uses two fingers to open the mouth"],e:"The mouth is not pried open. The Junior demonstrates or describes the technique."},
+ {t:"breeds",q:"What does the Judging Guide say about sparring in Junior Showmanship?",o:["Do NOT spar","Sparring is allowed in Novice only","Sparring is allowed in Best Junior","Sparring is allowed if the judge asks"],e:"The terrier pages and general notes say do NOT spar in Junior Showmanship."},
+ {t:"breeds",q:"What should Juniors showing wet-mouthed breeds be expected to have?",o:["A cloth to dry the dog's mouth for presentation","A separate towel for every class","A water bucket in the ring","Nothing, drooling is faulted"],e:"Juniors exhibiting 'wet mouthed' breeds should have a cloth to dry the dog's mouth."},
+ {t:"breeds",q:"Which breeds are free-baited and self-stacked, with parent club guidance against hand stacking except on the table?",o:["Cavalier King Charles Spaniel and Pembroke Welsh Corgi","Boxer and Doberman","Akita and Malamute","Beagle and Dachshund"],e:"The Judging Guide lists both breeds as free-baited and self-stacked with the handler standing, with the parent club recommending minimal or no hand stacking except on the table."},
+ {t:"perf",q:"What does a Junior need before competing in a Performance or Companion event?",o:["A Junior Number obtained before the day of the event","Nothing, a number is assigned at the event","An AKC title on the dog","A judge's recommendation"],e:"Any Junior under 18 on the day of the show may compete, but must obtain a Junior Number prior to the day of the event."},
+ {t:"perf",q:"Who is responsible for having the Junior Handler Certification Form filled out and signed?",o:["The Junior","The judge","The club secretary","The AKC"],e:"It is the Junior's responsibility to have the form filled out and signed by the judge, field rep, or trial secretary on the day of the event."},
+ {t:"perf",q:"In which events may the dog be entered at a lower level than normal?",o:["Hunting tests (Retriever, Pointing Breed, Spaniel) and Herding Tests","Obedience and Rally","Agility and Scent Work","Tracking and Barn Hunt"],e:"Juniors enter the class the dog would normally compete in, except in Retriever, Pointing Breed, and Spaniel Hunting Tests and Herding Tests."},
+ {t:"perf",q:"To receive AKC acknowledgement of a Performance title, what must the Junior have been?",o:["The handler of record for all qualifying scores in that event","The dog's registered owner","At least 12 years old","A member of an AKC club"],e:"The Junior must have been the handler of record for all qualifying scores leading to the title in that event."},
+ {t:"sport",q:"According to the AKC Code of Sportsmanship and Civility, what do sportspeople place above all else?",o:["The welfare of their dog","Winning","The tradition of the sport","Their breed club"],e:"The first principle in the Code is that sportspeople always place the welfare of their dog above all else."},
+ {t:"sport",q:"How do the Judging Guidelines rank winning relative to sportsmanship?",o:["Winning is important but secondary to developing sportsmanship","Winning matters most","They are equal","Winning matters only in Master"],e:"Section 8: a principle of Junior Showmanship is to learn the spirit of competition. Winning is secondary to development of sportsmanship."},
+ {t:"sport",q:"A Junior is far better at handling than the others but behaves unsportsmanlike in the ring. What should the judge do?",o:["Not reward the conduct, since rewarding unsportsmanlike conduct compromises the premise of Juniors","Reward the handling and ignore conduct","Excuse the Junior automatically","Move the Junior to Best Junior"],e:"Judges who reward unsportsmanlike conduct, regardless of other capabilities, compromise the very premise of Junior Showmanship."},
+ {t:"sport",q:"Which is expected of Juniors toward other exhibitors?",o:["Handle without distracting other dogs and avoid crowding","Stand close to keep the ring tight","Use toys and bait continuously to keep attention","Move ahead of slower Juniors"],e:"Juniors should not crowd, should not disturb other dogs, and should not distract others by continued use of toys and bait."}
+];
+/* extra term cards (front/back) */
+const X=[
+ {t:"standard",q:"List the four basic areas a judge evaluates.",a:"Proper breed presentation; skill in the individual dog's presentation; knowledge of ring procedures; appearance and conduct."},
+ {t:"standard",q:"What are the seven questions judges ask about the dog?",a:"Responsive/team? Posed or interested at all times? Under control? Moved correctly? Main faults minimized? Dog and handler relaxed? Presented with apparent minimum of effort?"},
+ {t:"standard",q:"Purpose of Junior Showmanship (two parts)?",a:"To introduce and encourage Juniors to participate in the sport of dogs, and to give them meaningful competition in which to learn, practice, and improve handling skill and sportsmanship."},
+ {t:"classes",q:"Age divisions (Junior, Intermediate, Senior)?",a:"Junior 9 to under 12. Intermediate 12 to under 15. Senior 15 to under 18."},
+ {t:"classes",q:"Novice, Open, Master: the win counts.",a:"Novice: fewer than 3 firsts with competition. Open: 3 Novice firsts. Master: 10 Best Junior wins with competition."},
+ {t:"awards",q:"Ribbon colors, first through fourth.",a:"Rose, brown, light green, gray. Light blue for optional Novice participation."},
+ {t:"awards",q:"Ribbon size and required wording?",a:"At least 2 inches wide and about 8 inches long, with AKC seal, 'Junior Showmanship', club name, and date."},
+ {t:"breeds",q:"Name the 13 mandatory ramp breeds.",a:"Lagotto Romagnolo, Clumber Spaniel, English Springer Spaniel, Sussex Spaniel, Basset Hound, Cirneco dell'Etna, Kerry Blue Terrier, Soft Coated Wheaten Terrier, Bulldog, Chinese Shar-Pei, Chow Chow, Keeshond, Spanish Water Dog."},
+ {t:"breeds",q:"Mouth terms: Bite, Teeth, Mouth.",a:"Bite = front. Teeth = front and all side teeth. Mouth = front, side teeth, and open mouth."},
+ {t:"breeds",q:"What changes take effect 1/1/2027 in the Judging Guide?",a:"American Water Spaniel and Welsh Springer Spaniel become mandatory ramp. Bouvier des Flandres becomes ramp optional. Peruvian Inca Orchid moves to the Hound group."},
+ {t:"ring",q:"Safety checklist for judges.",a:"Arrange by speed or size, keep space between dogs, avoid side-by-side gaiting, admit only as many as can be safely examined, divide the class when needed, excuse out-of-control, lame, in-season, or menacing dogs."}
+];
+const CARDS=Q.map((x,i)=>({id:"q"+i,t:x.t,q:x.q,a:x.o[0],e:x.e})).concat(X.map((x,i)=>({id:"x"+i,t:x.t,q:x.q,a:x.a,e:""})));
+
+/* breed data: name, group, examine, oral, gait, note */
+const EX={T:"Table",F:"Floor",R:"Ramp (mandatory)",D:"Judge’s discretion (floor or ramp)",TR:"Table or ramp (judge’s discretion)"};
+const B=[
+ ["Golden Retriever","Sporting","F","Bite & teeth","Trot"],["Labrador Retriever","Sporting","F","Bite & teeth","Trot"],["Brittany","Sporting","F","Bite","Trot"],
+ ["Clumber Spaniel","Sporting","R","Bite","Slow trot"],["English Springer Spaniel","Sporting","R","Bite","Trot"],["Sussex Spaniel","Sporting","R","Bite","Slow trot"],
+ ["Cocker Spaniel","Sporting","T","Bite","Trot"],["Irish Setter","Sporting","F","Bite","Trot"],["Pointer","Sporting","F","Bite","Trot"],["Weimaraner","Sporting","F","Bite & teeth","Trot"],
+ ["Lagotto Romagnolo","Sporting","R","Bite & teeth","Trot"],["Vizsla","Sporting","F","Bite","Trot"],["Welsh Springer Spaniel","Sporting","D","Bite","Trot","Becomes mandatory ramp effective 1/1/27."],
+ ["Beagle","Hound","T","Bite","Walk"],["Dachshund","Hound","T","Bite","Walk"],["Basset Hound","Hound","R","Bite","Walk"],["Greyhound","Hound","F","Bite","Trot"],
+ ["Whippet","Hound","D","Bite","Trot"],["Afghan Hound","Hound","F","Bite","Fast trot"],["Borzoi","Hound","F","Bite & teeth","Trot"],["Cirneco dell'Etna","Hound","R","Bite","Trot"],
+ ["Bloodhound","Hound","F","Bite","Trot"],["Rhodesian Ridgeback","Hound","F","Bite","Trot"],["Norwegian Elkhound","Hound","D","Bite","Trot"],["Basenji","Hound","TR","Bite","Trot"],["Saluki","Hound","F","Bite","Trot"],
+ ["Akita","Working","F","Bite","Trot"],["Boxer","Working","F","Bite & teeth","Trot"],["Doberman Pinscher","Working","F","Bite, teeth & mouth","Trot"],["Great Dane","Working","F","Bite & teeth","Trot"],
+ ["Rottweiler","Working","F","Bite, teeth & mouth","Trot"],["Saint Bernard","Working","F","Bite","Slow trot"],["Bullmastiff","Working","F","Bite","Moderate trot"],["Newfoundland","Working","F","Bite","Trot"],
+ ["Siberian Husky","Working","F","Bite","Trot"],["Standard Schnauzer","Working","D","Bite & teeth","Trot"],["Giant Schnauzer","Working","F","Bite & teeth","Trot"],["Samoyed","Working","F","Bite","Trot"],
+ ["Portuguese Water Dog","Working","D","Bite","Trot"],["Bernese Mountain Dog","Working","F","Bite & teeth","Trot"],
+ ["Airedale Terrier","Terrier","F","Bite","Trot"],["Border Terrier","Terrier","T","Bite","Walk"],["Bull Terrier","Terrier","F","Bite","Fast walk"],["Cairn Terrier","Terrier","T","Bite","Trot"],
+ ["Kerry Blue Terrier","Terrier","R","Bite","Trot"],["Scottish Terrier","Terrier","T","Bite","Fast walk"],["West Highland White Terrier","Terrier","T","Bite","Fast walk"],
+ ["Miniature Schnauzer","Terrier","T","Bite","Trot"],["Soft Coated Wheaten Terrier","Terrier","R","Bite","Trot"],["Staffordshire Bull Terrier","Terrier","D","Bite","Fast walk"],
+ ["Irish Terrier","Terrier","D","Bite","Trot"],["Lakeland Terrier","Terrier","T","Bite","Walk"],["Norwich Terrier","Terrier","T","Bite","Fast walk"],
+ ["Chihuahua","Toy","T","Bite","Walk"],["Pug","Toy","T","Thumb exam","Walk"],["Pekingese","Toy","T","Thumb exam","Slow walk"],["Yorkshire Terrier","Toy","T","Bite","Walk"],
+ ["Maltese","Toy","T","Bite","Walk"],["Shih Tzu","Toy","T","Bite","Walk","Walk, never raced or strung up."],["Papillon","Toy","T","Bite","Walk"],["Pomeranian","Toy","T","Bite","Walk"],
+ ["Brussels Griffon","Toy","T","Thumb exam","Walk"],["Cavalier King Charles Spaniel","Toy","T","Bite","Walk","Free-baited and self-stacked."],["Japanese Chin","Toy","T","Thumb exam","Walk"],
+ ["Miniature Pinscher","Toy","T","Bite","Walk"],["Havanese","Toy","T","Bite","Walk"],["Italian Greyhound","Toy","T","Bite","Walk"],
+ ["Bulldog","Non-Sporting","R","Bite","Walk"],["Chow Chow","Non-Sporting","R","Bite & mouth to show tongue","Fast walk or slow trot"],["Chinese Shar-Pei","Non-Sporting","R","Bite & mouth to show tongue","Trot"],
+ ["Keeshond","Non-Sporting","R","Bite","Trot"],["Dalmatian","Non-Sporting","F","Bite","Trot"],["French Bulldog","Non-Sporting","T","Bite","Walk"],["Boston Terrier","Non-Sporting","T","Bite","Walk"],
+ ["Lhasa Apso","Non-Sporting","T","Bite","Fast walk or slow trot"],["Bichon Frise","Non-Sporting","T","Bite & teeth","Trot"],["Shiba Inu","Non-Sporting","T","Bite & teeth","Fast walk or show trot"],
+ ["Tibetan Spaniel","Non-Sporting","T","Bite","Walk"],["Schipperke","Non-Sporting","T","Bite","Trot"],
+ ["German Shepherd Dog","Herding","F","Bite & teeth","Trot"],["Pembroke Welsh Corgi","Herding","T","Bite","Moderate trot","Free-baited and self-stacked."],["Cardigan Welsh Corgi","Herding","T","Bite","Fast walk or slow trot"],
+ ["Collie","Herding","F","Bite","Trot"],["Shetland Sheepdog","Herding","T","Bite & teeth","Trot"],["Border Collie","Herding","F","Bite & teeth","Trot"],["Old English Sheepdog","Herding","F","Bite","Slow trot"],
+ ["Australian Shepherd","Herding","F","Bite & teeth","Trot"],["Spanish Water Dog","Herding","R","Bite & teeth","Trot"],["Belgian Malinois","Herding","F","Bite & teeth","Trot"],
+ ["Bouvier des Flandres","Herding","F","Bite","Trot","Ramp optional effective 1/1/2027."]
+].map(r=>({name:r[0],group:r[1],ex:r[2],oral:r[3],gait:r[4],note:r[5]||""}));
+const GROUPS=["Sporting","Hound","Working","Terrier","Toy","Non-Sporting","Herding"];
+
+/* ---------- tabs ---------- */
+function showPanel(id){
+  $$(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.p===id?"true":"false"));
+  $$("section.panel").forEach(p=>p.classList.toggle("on",p.id==="p-"+id));
+  if(location.hash!=="#"+id){try{history.replaceState(null,"","#"+id);}catch(e){}}
+}
+$$(".tab").forEach(t=>t.addEventListener("click",()=>showPanel(t.dataset.p)));
+$("#openAll").addEventListener("click",()=>$$("details.topic").forEach(d=>d.open=true));
+$("#closeAll").addEventListener("click",()=>$$("details.topic").forEach(d=>d.open=false));
+
+/* ---------- stats ---------- */
+function renderStats(){
+  const known=store.get("known",{}), kc=CARDS.filter(c=>known[c.id]).length;
+  const best=store.get("best",null), ans=store.get("answered",{}), seen=Object.keys(ans).length, right=Object.values(ans).filter(Boolean).length;
+  const ds=store.get("drill",{r:0,n:0});
+  $("#stats").innerHTML=
+   `<div class="stat"><b>${kc} / ${CARDS.length}</b><span>Flashcards known</span><div class="bar"><i style="width:${kc/CARDS.length*100}%"></i></div></div>`+
+   `<div class="stat"><b>${seen? Math.round(right/seen*100)+"%":"–"}</b><span>Quiz questions currently correct (${right} of ${seen} tried)</span><div class="bar"><i style="width:${seen?right/seen*100:0}%"></i></div></div>`+
+   `<div class="stat"><b>${best===null?"–":best+"%"}</b><span>Best quiz score</span><div class="bar"><i style="width:${best||0}%"></i></div></div>`+
+   `<div class="stat"><b>${ds.n?Math.round(ds.r/ds.n*100)+"%":"–"}</b><span>Breed drill accuracy (${ds.n} tried)</span><div class="bar"><i style="width:${ds.n?ds.r/ds.n*100:0}%"></i></div></div>`;
+}
+
+/* ---------- topic selects ---------- */
+function fillTopicSelect(sel,counts){
+  sel.innerHTML=`<option value="all">All topics (${counts.all})</option>`+Object.keys(TOPICS).map(k=>`<option value="${k}">${esc(TOPICS[k])} (${counts[k]||0})</option>`).join("");
+}
+(function(){
+  const cc={all:CARDS.length},qc={all:Q.length};
+  CARDS.forEach(c=>cc[c.t]=(cc[c.t]||0)+1); Q.forEach(x=>qc[x.t]=(qc[x.t]||0)+1);
+  fillTopicSelect($("#cardTopic"),cc); fillTopicSelect($("#quizTopic"),qc);
+})();
+
+/* ---------- flashcards ---------- */
+let deck=[], di=0, flipped=false;
+function buildDeck(keep){
+  const known=store.get("known",{}), t=$("#cardTopic").value, m=$("#cardMode").value;
+  deck=CARDS.filter(c=>(t==="all"||c.t===t)&&(m==="all"||!known[c.id]));
+  if(!keep) di=0;
+  if(di>=deck.length) di=0;
+  drawCard();
+}
+function drawCard(){
+  flipped=false; $("#flip").classList.remove("flipped");
+  const known=store.get("known",{});
+  if(!deck.length){
+    $("#cardTag").textContent=""; $("#cardQ").textContent="No cards here. Switch to “All cards” or reset progress."; $("#cardA").textContent=""; $("#cardE").textContent="";
+    $("#cardCount").textContent="0 cards"; return;
+  }
+  const c=deck[di];
+  $("#cardTag").textContent=TOPICS[c.t]+(known[c.id]?" · known":"");
+  $("#cardQ").textContent=c.q; $("#cardA").textContent=c.a; $("#cardE").textContent=c.e||"";
+  $("#cardCount").textContent=`Card ${di+1} of ${deck.length}`;
+}
+function flipCard(){ if(!deck.length)return; flipped=!flipped; $("#flip").classList.toggle("flipped",flipped); }
+function mark(v){
+  if(!deck.length)return;
+  const k=store.get("known",{}); const id=deck[di].id;
+  if(v)k[id]=true; else delete k[id];
+  store.set("known",k); renderStats();
+  if($("#cardMode").value==="review"&&v){ deck.splice(di,1); if(di>=deck.length)di=0; drawCard(); }
+  else { di=(di+1)%deck.length; drawCard(); }
+}
+$("#flip").addEventListener("click",flipCard);
+$("#nextCard").addEventListener("click",()=>{if(deck.length){di=(di+1)%deck.length;drawCard();}});
+$("#prevCard").addEventListener("click",()=>{if(deck.length){di=(di-1+deck.length)%deck.length;drawCard();}});
+$("#knownCard").addEventListener("click",()=>mark(true));
+$("#reviewCard").addEventListener("click",()=>mark(false));
+$("#shuffleCards").addEventListener("click",()=>{deck=shuffle(deck);di=0;drawCard();});
+$("#resetCards").addEventListener("click",()=>{store.set("known",{});renderStats();buildDeck();});
+$("#cardTopic").addEventListener("change",()=>buildDeck());
+$("#cardMode").addEventListener("change",()=>buildDeck());
+document.addEventListener("keydown",e=>{
+  if(!$("#p-cards").classList.contains("on"))return;
+  const tag=(e.target.tagName||"").toLowerCase();
+  if(tag==="select"||tag==="input")return;
+  if(e.key==="ArrowRight"){$("#nextCard").click();}
+  else if(e.key==="ArrowLeft"){$("#prevCard").click();}
+  else if((e.key===" "||e.key==="Enter")&&tag!=="button"){e.preventDefault();flipCard();}
+});
+
+/* ---------- quiz ---------- */
+let run=null;
+function missedIdx(){const a=store.get("answered",{});return Q.map((_,i)=>i).filter(i=>a[i]===false);}
+function updateMissedInfo(){
+  const m=missedIdx().length;
+  $("#missedInfo").textContent=m?`${m} question${m>1?"s":""} currently marked as missed.`:"No missed questions yet.";
+  $("#retryMissed").disabled=!m;
+}
+function startQuiz(list){
+  run={list:shuffle(list),i:0,score:0,res:[]};
+  $("#quizSetup").hidden=true;$("#quizDone").hidden=true;$("#quizRun").hidden=false;
+  drawQ();
+}
+function drawQ(){
+  const idx=run.list[run.i], x=Q[idx];
+  const opts=shuffle(x.o.map((t,k)=>({t,ok:k===0})));
+  run.cur={idx,opts,done:false};
+  const el=$("#quizRun");
+  el.innerHTML=`<div class="row between"><span class="pill">${esc(TOPICS[x.t])}</span><span class="pill">Question ${run.i+1} of ${run.list.length} · Score ${run.score}</span></div>
+   <div class="bar"><i style="width:${run.i/run.list.length*100}%"></i></div>
+   <h3 style="margin-top:14px" id="qtext">${esc(x.q)}</h3>
+   <div id="qopts" role="group" aria-labelledby="qtext">${opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o.t)}</button>`).join("")}</div>
+   <div id="qfb" aria-live="polite"></div>`;
+  $$("#qopts .opt").forEach(b=>b.addEventListener("click",()=>answer(+b.dataset.k)));
+}
+function answer(k){
+  const c=run.cur; if(c.done)return; c.done=true;
+  const x=Q[c.idx], ok=c.opts[k].ok;
+  const ans=store.get("answered",{}); ans[c.idx]=ok; store.set("answered",ans);
+  if(ok)run.score++;
+  run.res.push({idx:c.idx,ok});
+  $$("#qopts .opt").forEach((b,j)=>{b.disabled=true;if(c.opts[j].ok)b.classList.add("correct");else if(j===k)b.classList.add("wrong");});
+  const last=run.i===run.list.length-1;
+  $("#qfb").innerHTML=`<div class="explain"><b>${ok?"Correct.":"Not quite."}</b> ${esc(x.e)}</div>
+   <div class="row" style="margin-top:12px"><button class="btn primary" id="nextQ">${last?"See results":"Next question"}</button></div>`;
+  $("#nextQ").focus();
+  $("#nextQ").addEventListener("click",()=>{ if(last)finish(); else {run.i++;drawQ();} });
+  renderStats();
+}
+function finish(){
+  $("#quizRun").hidden=true;$("#quizDone").hidden=false;
+  const n=run.list.length,pct=Math.round(run.score/n*100);
+  const best=store.get("best",null); if(best===null||pct>best)store.set("best",pct);
+  const by={}; run.res.forEach(r=>{const t=Q[r.idx].t;by[t]=by[t]||{r:0,n:0};by[t].n++;if(r.ok)by[t].r++;});
+  const missed=run.res.filter(r=>!r.ok);
+  $("#quizDone").innerHTML=`<h2>Results</h2><div class="score">${run.score} / ${n} <span style="font-size:1.2rem;color:var(--muted)">(${pct}%)</span></div>
+   <h3 style="margin-top:14px">By topic</h3>
+   ${Object.keys(by).map(t=>`<div class="meter"><span>${esc(TOPICS[t])}</span><div class="bar"><i class="g" style="width:${by[t].r/by[t].n*100}%"></i></div><em>${by[t].r} / ${by[t].n}</em></div>`).join("")}
+   ${missed.length?`<h3 style="margin-top:16px">Review what you missed</h3>`+missed.map(r=>`<div class="card" style="margin:8px 0"><b>${esc(Q[r.idx].q)}</b><p><span style="color:var(--good);font-weight:600">Answer:</span> ${esc(Q[r.idx].o[0])}</p><p class="pill" style="font-weight:400">${esc(Q[r.idx].e)}</p></div>`).join(""):`<p>No misses. Try a longer quiz or the breed drill.</p>`}
+   <div class="row" style="margin-top:14px"><button class="btn primary" id="again">New quiz</button>${missed.length?`<button class="btn" id="retryNow">Retry the ${missed.length} missed</button>`:""}</div>`;
+  $("#again").addEventListener("click",()=>{$("#quizDone").hidden=true;$("#quizSetup").hidden=false;updateMissedInfo();});
+  const rn=$("#retryNow"); if(rn)rn.addEventListener("click",()=>startQuiz(missed.map(r=>r.idx)));
+  renderStats();
+}
+$("#startQuiz").addEventListener("click",()=>{
+  const t=$("#quizTopic").value,l=$("#quizLen").value;
+  let list=Q.map((_,i)=>i).filter(i=>t==="all"||Q[i].t===t);
+  list=shuffle(list); if(l!=="all")list=list.slice(0,+l);
+  startQuiz(list);
+});
+$("#retryMissed").addEventListener("click",()=>{const m=missedIdx();if(m.length)startQuiz(m);});
+
+/* ---------- breed drill + table ---------- */
+(function(){
+  const gs='<option value="all">All groups</option>'+GROUPS.map(g=>`<option>${g}</option>`).join("");
+  $("#drillGroup").innerHTML=gs; $("#bGroup").innerHTML=gs;
+})();
+let drill=null;
+const DR={
+  ex:{q:b=>`Where is the ${b.name} examined in Junior Showmanship?`,field:"ex",opts:["Table","Floor","Ramp (mandatory)","Judge’s discretion (floor or ramp)"],val:b=>EX[b.ex],ok:b=>["T","F","R","D"].includes(b.ex)},
+  gait:{q:b=>`What gaiting speed does the Judging Guide list for the ${b.name}?`,opts:["Walk","Fast walk","Trot","Slow trot"],val:b=>b.gait,ok:b=>["Walk","Fast walk","Trot","Slow trot"].includes(b.gait)},
+  oral:{q:b=>`How should the ${b.name}'s mouth be shown?`,opts:["Bite","Bite & teeth","Thumb exam","Bite, teeth & mouth"],val:b=>b.oral,ok:b=>["Bite","Bite & teeth","Thumb exam","Bite, teeth & mouth"].includes(b.oral)}
+};
+function nextDrill(){
+  const type=$("#drillType").value,g=$("#drillGroup").value,D=DR[type];
+  const pool=B.filter(b=>D.ok(b)&&(g==="all"||b.group===g));
+  if(!pool.length){$("#drillQ").textContent="No breeds match that combination.";$("#drillOpts").innerHTML="";$("#drillFb").innerHTML="";return;}
+  const b=pool[Math.floor(Math.random()*pool.length)];
+  drill={b,type,done:false};
+  $("#drillQ").textContent=D.q(b);
+  $("#drillFb").innerHTML="";
+  $("#drillOpts").innerHTML=D.opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join("");
+  $$("#drillOpts .opt").forEach(btn=>btn.addEventListener("click",()=>answerDrill(+btn.dataset.k)));
+}
+function answerDrill(k){
+  if(drill.done)return; drill.done=true;
+  const D=DR[drill.type],correct=D.val(drill.b),pick=D.opts[k],ok=pick===correct;
+  const s=store.get("drill",{r:0,n:0}); s.n++; if(ok)s.r++; store.set("drill",s); renderStats(); showDrillScore();
+  $$("#drillOpts .opt").forEach((btn,j)=>{btn.disabled=true;if(D.opts[j]===correct)btn.classList.add("correct");else if(j===k)btn.classList.add("wrong");});
+  const b=drill.b;
+  $("#drillFb").innerHTML=`<div class="explain"><b>${ok?"Correct.":"Not quite."}</b> ${esc(b.name)}: examined on <b>${esc(EX[b.ex])}</b>; oral exam <b>${esc(b.oral)}</b>; gait <b>${esc(b.gait)}</b>.${b.note?" "+esc(b.note):""}</div><div class="row" style="margin-top:12px"><button class="btn primary" id="dn">Next breed</button></div>`;
+  $("#dn").focus(); $("#dn").addEventListener("click",nextDrill);
+}
+function showDrillScore(){const s=store.get("drill",{r:0,n:0});$("#drillScore").textContent=s.n?`${s.r} of ${s.n} correct all-time`:"";}
+$("#drillNext").addEventListener("click",nextDrill);
+$("#drillType").addEventListener("change",nextDrill);
+$("#drillGroup").addEventListener("change",nextDrill);
+
+function drawBreeds(){
+  const q=$("#bSearch").value.trim().toLowerCase(),g=$("#bGroup").value;
+  const rows=B.filter(b=>(g==="all"||b.group===g)&&(!q||b.name.toLowerCase().includes(q)));
+  $("#bTable tbody").innerHTML=rows.map(b=>`<tr><td><b>${esc(b.name)}</b>${b.note?`<div class="pill" style="font-weight:400">${esc(b.note)}</div>`:""}</td><td>${esc(b.group)}</td><td><span class="chip ${b.ex==="R"?"ramp":""}">${esc(EX[b.ex])}</span></td><td>${esc(b.oral)}</td><td>${esc(b.gait)}</td></tr>`).join("")||`<tr><td colspan="5">No breeds match.</td></tr>`;
+}
+$("#bSearch").addEventListener("input",drawBreeds);
+$("#bGroup").addEventListener("change",drawBreeds);
+
+/* ---------- init ---------- */
+renderStats(); buildDeck(); updateMissedInfo(); nextDrill(); showDrillScore(); drawBreeds();
+const h=(location.hash||"").slice(1); if(["study","cards","quiz","breeds"].includes(h))showPanel(h);
+})();
+</script>
+</body>
+</html>
